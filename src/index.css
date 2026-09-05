@@ -3158,3 +3158,231 @@ main>section:not(.hero-section)::after {
     flex: 0 0 auto !important;
   }
 }
+
+/* =========================================================
+   MOBILE FIX — FINAL
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  /* ---------- HERO LAYOUT ---------- */
+
+  #about.hero-section {
+    width: 100% !important;
+    min-height: auto !important;
+    overflow: hidden !important;
+    padding: 110px 0 40px !important;
+  }
+
+  #about .container-wide.hero-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    align-items: stretch !important;
+    gap: 42px !important;
+  }
+
+  /* ---------- TEXT ---------- */
+
+  #about .hero-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  #about .hero-copy h1 {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 18px 0 24px !important;
+
+    font-size: clamp(48px, 14vw, 72px) !important;
+    line-height: 0.94 !important;
+    letter-spacing: -0.055em !important;
+
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  #about .hero-text {
+    width: 100% !important;
+    max-width: 620px !important;
+
+    font-size: 19px !important;
+    line-height: 1.55 !important;
+
+    margin-bottom: 28px !important;
+  }
+
+  /* ---------- HERO BUTTONS ---------- */
+
+  #about .hero-actions {
+    width: 100% !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  #about .hero-actions a,
+  #about .hero-actions button {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ---------- PHOTO ---------- */
+
+  #about .hero-visual {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    margin: 0 !important;
+  }
+
+  #about .portrait-frame {
+    width: min(78vw, 360px) !important;
+    max-width: 360px !important;
+    height: auto !important;
+    aspect-ratio: 0.82 !important;
+
+    margin: 0 auto !important;
+  }
+
+  #about .portrait-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  #about .floating-note {
+    max-width: 150px !important;
+    font-size: 12px !important;
+  }
+
+  /* ---------- HERO BOTTOM ---------- */
+
+  #about .hero-bottom {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    padding: 28px 24px 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  #about.hero-section {
+    padding-top: 96px !important;
+  }
+
+  #about .container-wide.hero-grid {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    gap: 36px !important;
+  }
+
+  #about .hero-copy h1 {
+    font-size: clamp(44px, 14vw, 62px) !important;
+    line-height: 0.96 !important;
+    letter-spacing: -0.05em !important;
+  }
+
+  #about .hero-text {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+  }
+
+  #about .portrait-frame {
+    width: min(82vw, 330px) !important;
+  }
+
+  #about .floating-note {
+    right: -4px !important;
+    top: 18px !important;
+    max-width: 135px !important;
+    padding: 14px !important;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  #about.hero-section {
+    padding-top: 88px !important;
+  }
+
+  #about .container-wide.hero-grid {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  #about .hero-copy h1 {
+    font-size: 45px !important;
+    line-height: 0.98 !important;
+  }
+
+  #about .hero-text {
+    font-size: 17px !important;
+  }
+
+  #about .portrait-frame {
+    width: min(84vw, 310px) !important;
+  }
+
+  #about .hero-bottom {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE — PREVENT HORIZONTAL OVERFLOW
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .site-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  section {
+    max-width: 100% !important;
+  }
+}
