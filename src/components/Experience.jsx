@@ -1,0 +1,6 @@
+import Reveal from "./Reveal";
+import { experience } from "../data/content";
+
+export default function Experience() {
+  return <section id="experience" className="section-shell section-tint"><div className="container-wide"><Reveal><div className="section-kicker">04 · Experience</div><div className="section-heading-row"><div><h2 className="section-title">Work that taught me to ship.</h2><p className="section-lead">A compact timeline of internships, teaching and hands-on engineering work.</p></div><span className="section-count">{experience.length} ROLES</span></div></Reveal><div className="experience-list">{experience.map((job, index) => <Reveal key={job.id} delay={index * .06}><article className="experience-card"><div className="experience-index">0{index + 1}</div><div className="experience-main"><div className="experience-head"><div><span className="eyebrow">{job.company}</span><h3>{job.role}</h3></div><span className="experience-date">{job.period}</span></div><div className="experience-meta">{job.meta}</div><ul>{job.points.map((point, i) => <li key={i}>{point}</li>)}</ul>{job.proof && <a className="soft-btn" href={job.proof} target="_blank" rel="noreferrer">View proof ↗</a>}</div></article></Reveal>)}</div></div></section>;
+}
