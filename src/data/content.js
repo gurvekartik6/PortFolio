@@ -58,7 +58,7 @@ export const experience = [
       "Curriculum included data wrangling, embeddings and clustering, intent/opportunity modeling, and insight-to-action workflows.",
       "Built practical understanding of ML engineering patterns while working through real-world data-shape problems.",
     ],
-    proof: "/certificates/flyrank-internship-confirmation.pdf",
+    proof: "/certificates/flyrank-certificate-of-completion-ai-fluency.pdf",
   },
   {
     id: "mountreach",
