@@ -1,10 +1,11 @@
 import Reveal from "./Reveal";
 import Tag from "./Tag";
-import { currentlyBuilding } from "../data/content";
+import { usePortfolioContent } from "../context/PortfolioContentContext";
 
 const ACCENTS = ["var(--accent)", "var(--accent-2)", "var(--ink)"];
 
 export default function CurrentlyBuilding() {
+  const { content: { currentlyBuilding } } = usePortfolioContent();
   return (
     <section id="building" className="scroll-mt-24 py-16 px-5">
       <div className="max-w-6xl mx-auto">

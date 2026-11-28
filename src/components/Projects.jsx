@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
-import { ExternalLink, Search, ArrowUpRight } from "lucide-react";
+import { ExternalLink, Search } from "lucide-react";
 import Reveal from "./Reveal";
 import Tag from "./Tag";
 import { GithubIcon } from "./SocialIcons";
-import { categories, projects } from "../data/projects";
+import { usePortfolioContent } from "../context/PortfolioContentContext";
 import { Link } from "react-router-dom";
 
 const TAG_COLORS = ["var(--blue)", "var(--pink)", "var(--green)"];
 
 export default function Projects() {
+  const { content: { categories, projects } } = usePortfolioContent();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
 
@@ -23,7 +24,7 @@ export default function Projects() {
         p.tags.some((t) => t.toLowerCase().includes(q));
       return matchesCategory && matchesQuery;
     });
-  }, [query, category]);
+  }, [projects, query, category]);
 
   return (
     <section id="projects" className="scroll-mt-24 py-16 px-5">
@@ -31,7 +32,7 @@ export default function Projects() {
         <Reveal>
           <div className="flex items-baseline gap-3 mb-2">
             <h2 className="font-display uppercase text-3xl sm:text-4xl">Projects</h2>
-            <span className="font-mono text-xs" style={{ color: "var(--muted)" }}>// 12</span>
+            <span className="font-mono text-xs" style={{ color: "var(--muted)" }}>// {projects.length}</span>
           </div>
           <p className="text-sm mb-8 font-semibold" style={{ color: "var(--muted)" }}>
             {projects.length} projects across {categories.length - 1} stacks.
@@ -84,7 +85,7 @@ export default function Projects() {
               >
                 <article className="block-surface p-5 h-full flex flex-col">
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-display uppercase text-base leading-snug">{p.title}</h3>
+                    <h3 className="font-display uppercase text-base leading-snug"><Link to={`/projects/${p.id}`}>{p.title}</Link></h3>
                     {p.featured && (
                       <span
                         className="text-[10px] font-mono font-bold px-1.5 py-0.5 border-2 shrink-0"
@@ -94,6 +95,7 @@ export default function Projects() {
                       </span>
                     )}
                   </div>
+                  {p.image && <img className="project-card-image" src={p.image} alt={`${p.title} preview`} />}
                   <p className="text-xs font-mono font-bold mb-3" style={{ color: "var(--pink)" }}>
                     {p.category}
                   </p>

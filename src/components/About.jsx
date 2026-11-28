@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
-import { profile } from "../data/content";
+import { usePortfolioContent } from "../context/PortfolioContentContext";
 import ResumeViewer from "./ResumeViewer";
 import Reveal from "./Reveal";
 import { GithubIcon, LinkedinIcon } from "./SocialIcons";
 
 export default function About() {
+  const { content: { profile } } = usePortfolioContent();
   return (
     <section id="about" className="hero-section">
       {/* Background decoration */}
@@ -99,7 +100,7 @@ export default function About() {
           <div className="hero-media">
             <div className="hero-photo">
               <img
-                src="/kartik1.png"
+                src={profile.image || "/kartik1.png"}
                 alt={profile.name}
               />
 
@@ -107,7 +108,7 @@ export default function About() {
 
               <div className="hero-photo-footer">
                 <span>01</span>
-                <strong>Kartik Gurve</strong>
+                <strong>{profile.name}</strong>
                 <span>FULL STACK</span>
               </div>
             </div>

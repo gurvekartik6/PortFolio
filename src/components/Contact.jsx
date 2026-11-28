@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Mail, Copy, Check } from "lucide-react";
 import Reveal from "./Reveal";
-import { profile } from "../data/content";
+import { usePortfolioContent } from "../context/PortfolioContentContext";
 
 export default function Contact() {
+  const { content: { profile } } = usePortfolioContent();
   const [copied, setCopied] = useState(false);
 
   async function copyEmail() {

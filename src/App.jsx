@@ -19,6 +19,8 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import NotFound from "./components/NotFound";
 import ProjectDetail from "./components/ProjectDetail";
+import Admin from "./components/Admin";
+import { PortfolioContentProvider } from "./context/PortfolioContentContext";
 
 function Home() {
   return <>
@@ -50,9 +52,10 @@ function Home() {
 }
 
 export default function App() {
-  return <ErrorBoundary><ThemeProvider><BrowserRouter><Routes>
+  return <ErrorBoundary><ThemeProvider><PortfolioContentProvider><BrowserRouter><Routes>
     <Route path="/" element={<Home />} />
     <Route path="/projects/:id" element={<ProjectDetail />} />
+    <Route path="/admin" element={<Admin />} />
     <Route path="*" element={<NotFound />} />
-  </Routes></BrowserRouter></ThemeProvider></ErrorBoundary>;
+  </Routes></BrowserRouter></PortfolioContentProvider></ThemeProvider></ErrorBoundary>;
 }

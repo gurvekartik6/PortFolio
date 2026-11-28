@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Download, Eye, X } from "lucide-react";
-import { profile } from "../data/content";
+import { usePortfolioContent } from "../context/PortfolioContentContext";
 
 export default function ResumeViewer() {
+  const { content: { profile } } = usePortfolioContent();
   const [open, setOpen] = useState(false);
   return <>
     <div className="flex flex-wrap gap-3">

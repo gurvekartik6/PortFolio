@@ -1,11 +1,12 @@
 import { Trophy, Users } from "lucide-react";
 import Reveal from "./Reveal";
 import Tag from "./Tag";
-import { hackathons, team } from "../data/content";
+import { usePortfolioContent } from "../context/PortfolioContentContext";
 
 const ROTATE = [-1.2, 1, -0.8, 1.4];
 
 export default function Hackathons() {
+  const { content: { hackathons, team } } = usePortfolioContent();
   return (
     <section id="hackathons" className="scroll-mt-24 py-16 px-5">
       <div className="max-w-5xl mx-auto">

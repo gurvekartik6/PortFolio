@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
-import { profile } from "../data/content";
+import { usePortfolioContent } from "../context/PortfolioContentContext";
 import { useTheme } from "../context/ThemeContext";
 
 const LINKS = [
@@ -18,6 +18,7 @@ function scrollTo(id) {
 }
 
 export default function Navbar() {
+  const { content: { profile } } = usePortfolioContent();
   const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const go = (id) => { scrollTo(id); setOpen(false); };

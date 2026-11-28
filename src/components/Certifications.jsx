@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { certifications } from "../data/content";
+import { usePortfolioContent } from "../context/PortfolioContentContext";
 import Reveal from "./Reveal";
 
 const accentMap = {
@@ -10,6 +10,7 @@ const accentMap = {
 };
 
 export default function Certifications() {
+  const { content: { certifications } } = usePortfolioContent();
   const [selected, setSelected] = useState(null);
   return (
     <section id="certifications" className="section-shell section-tint">

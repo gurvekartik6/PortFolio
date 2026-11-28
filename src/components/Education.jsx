@@ -1,7 +1,8 @@
 import Reveal from "./Reveal";
-import { education } from "../data/content";
+import { usePortfolioContent } from "../context/PortfolioContentContext";
 
 export default function Education() {
+  const { content: { education } } = usePortfolioContent();
   return (
     <section id="education" className="scroll-mt-24 py-16 px-5">
       <div className="max-w-4xl mx-auto">
